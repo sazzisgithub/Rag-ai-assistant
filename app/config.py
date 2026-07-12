@@ -24,7 +24,7 @@ class Settings(BaseSettings):
     groq_model: str = "llama-3.3-70b-versatile"
 
     # Embeddings (local + free, no API key needed)
-    embedding_model_name: str = "all-MiniLM-L6-v2"
+    embedding_model_name: str = "BAAI/bge-small-en-v1.5"
 
     # Storage
     upload_dir: str = "app/uploads"
