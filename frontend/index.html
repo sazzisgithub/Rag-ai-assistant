@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RAG-AI — Ask your documents</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="auth-shell">
+
+  <!-- Left panel: the pitch -->
+  <section class="auth-pitch">
+    <div class="pitch-inner">
+      <div class="brand">
+        <span class="brand-mark">#</span>
+        <span class="brand-name">RAG-AI</span>
+      </div>
+
+      <h1 class="pitch-heading">Upload a document.<br>Ask it anything.</h1>
+      <p class="pitch-sub">RAG-AI reads your PDFs, Word files and notes, then answers questions
+        with the exact passage cited — like a research assistant who
+        never forgets where they read something.</p>
+
+      <ul class="pitch-list">
+        <li><span class="pitch-index">01</span> Upload PDF, DOCX or TXT files</li>
+        <li><span class="pitch-index">02</span> Ledger reads, splits and indexes them</li>
+        <li><span class="pitch-index">03</span> Ask questions, get answers with sources</li>
+      </ul>
+    </div>
+
+    <!-- <div class="catalog-card" aria-hidden="true">
+      <div class="catalog-row"><span>DOC</span><span>quarterly_report.pdf</span></div>
+      <div class="catalog-row"><span>REF</span><span>§ p.4, "revenue grew 12%..."</span></div>
+      <div class="catalog-dot"></div>
+    </div> -->
+  </section>
+
+  <!-- Right panel: auth form -->
+  <section class="auth-form-panel">
+    <div class="auth-card">
+
+      <div class="tabs">
+        <button class="tab-btn active" id="tab-login" onclick="switchTab('login')">Log in</button>
+        <button class="tab-btn" id="tab-register" onclick="switchTab('register')">Create account</button>
+      </div>
+
+      <!-- LOGIN FORM -->
+      <form id="login-form" class="auth-form">
+        <label class="field-label" for="login-email">Email</label>
+        <input class="field-input" type="email" id="login-email" placeholder="you@company.com" required>
+
+        <label class="field-label" for="login-password">Password</label>
+        <input class="field-input" type="password" id="login-password" placeholder="••••••••" required>
+
+        <p class="form-error" id="login-error"></p>
+
+        <button type="submit" class="btn-primary" id="login-btn">Log in</button>
+      </form>
+
+      <!-- REGISTER FORM -->
+      <form id="register-form" class="auth-form hidden">
+        <label class="field-label" for="register-name">Full name</label>
+        <input class="field-input" type="text" id="register-name" placeholder="Jordan Lee" required>
+
+        <label class="field-label" for="register-email">Email</label>
+        <input class="field-input" type="email" id="register-email" placeholder="you@company.com" required>
+
+        <label class="field-label" for="register-password">Password</label>
+        <input class="field-input" type="password" id="register-password" placeholder="At least 6 characters" required minlength="6">
+
+        <p class="form-error" id="register-error"></p>
+
+        <button type="submit" class="btn-primary" id="register-btn">Create account</button>
+      </form>
+
+      <p class="auth-footnote">Your documents are private — only your account can search them.</p>
+    </div>
+  </section>
+
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/auth.js"></script>
+</body>
+</html>

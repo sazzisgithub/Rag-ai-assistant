@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RAG-AI — Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="app-shell">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="brand-mark">#</span>
+      <span class="brand-name">RAG-AI</span>
+    </div>
+
+    <div class="sidebar-user">
+      <span id="user-name">—</span>
+      <button id="logout-btn" class="link-btn">Log out</button>
+    </div>
+
+    <div class="upload-zone" id="upload-zone">
+      <input type="file" id="file-input" accept=".pdf,.docx,.txt" hidden>
+      <p class="upload-label">Drop a file here, or</p>
+      <button class="btn-secondary" id="browse-btn">Browse files</button>
+      <p class="upload-hint">PDF, DOCX or TXT</p>
+    </div>
+
+    <div class="doc-list-header">
+      <span>Your documents</span>
+      <button class="link-btn" id="refresh-docs-btn" title="Refresh">↻</button>
+    </div>
+
+    <div class="doc-list" id="doc-list">
+      <p class="doc-empty">No documents yet. Upload one to get started.</p>
+    </div>
+  </aside>
+
+  <!-- Main chat area -->
+  <main class="chat-main">
+
+    <header class="chat-header">
+      <div>
+        <h1>Ask your documents</h1>
+        <p class="chat-scope" id="chat-scope">Searching across all your documents</p>
+      </div>
+      <select id="scope-select" class="scope-select">
+        <option value="">All documents</option>
+      </select>
+    </header>
+
+    <div class="chat-log" id="chat-log">
+      <div class="chat-welcome">
+        <span class="catalog-dot"></span>
+        <p>Upload a document on the left, then ask a question about it here.
+           Every answer will point back to the exact source passage.</p>
+      </div>
+    </div>
+
+    <form class="chat-input-row" id="chat-form">
+      <input type="text" id="chat-input" class="chat-input" placeholder="Ask a question about your documents…" autocomplete="off">
+      <button type="submit" class="btn-primary" id="send-btn">Ask</button>
+    </form>
+
+  </main>
+
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/dashboard.js"></script>
+</body>
+</html>

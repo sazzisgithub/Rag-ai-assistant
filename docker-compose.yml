@@ -1,0 +1,46 @@
+services:
+  backend:
+    build: .
+    container_name: rag_backend
+    restart: unless-stopped
+    env_file:
+      - .env
+    ports:
+      - "8000:8000"
+    volumes:
+      # Persist the SQLite database, uploaded files, and the vector
+      # database on your machine, so they survive container restarts.
+      - ./data:/code/data
+      - ./app/uploads:/code/app/uploads
+      - ./chroma_db:/code/chroma_db
+
+# ---------------------------------------------------------------
+# Using PostgreSQL instead of SQLite? Uncomment the block below,
+# set DATABASE_URL in .env to:
+#   postgresql://rag_user:rag_password@postgres:5432/rag_db
+# and add this under the backend service above:
+#   depends_on:
+#     postgres:
+#       condition: service_healthy
+# ---------------------------------------------------------------
+#
+#  postgres:
+#    image: postgres:16-alpine
+#    container_name: rag_postgres
+#    restart: unless-stopped
+#    environment:
+#      POSTGRES_USER: rag_user
+#      POSTGRES_PASSWORD: rag_password
+#      POSTGRES_DB: rag_db
+#    ports:
+#      - "5432:5432"
+#    volumes:
+#      - pg_data:/var/lib/postgresql/data
+#    healthcheck:
+#      test: ["CMD-SHELL", "pg_isready -U rag_user -d rag_db"]
+#      interval: 5s
+#      timeout: 5s
+#      retries: 5
+#
+# volumes:
+#   pg_data:
